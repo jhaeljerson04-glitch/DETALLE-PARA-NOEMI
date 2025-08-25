@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Noemí</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+    background-size: 400% 400%;
+    animation: fondo 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  @keyframes fondo {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3em;
+    color: #fff;
+    margin-top: 30px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    animation: fadeInDown 2s;
+  }
+  @keyframes fadeInDown {
+    from {opacity: 0; transform: translateY(-50px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  .mensajes {
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    margin: 20px;
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease forwards;
+  }
+  .mensaje {
+    opacity: 0;
+    font-size: 1.2em;
+    margin: 15px 0;
+    line-height: 1.6em;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    padding: 20px;
+    margin-bottom: 40px;
+    opacity: 0;
+  }
+  .galeria img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.4s;
+  }
+  .galeria img:hover {
+    transform: scale(1.05);
+  }
+  .firma {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2em;
+    color: #fff;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeInUp 2s forwards;
+    animation-delay: 5s;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+  @keyframes fadeIn {
+    to {opacity: 1;}
+  }
+  @keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(50px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Corazones flotando */
+  .corazon {
+    position: fixed;
+    bottom: -20px;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: subir 10s linear infinite;
+  }
+  @keyframes subir {
+    0% {transform: translateY(0) scale(1);}
+    100% {transform: translateY(-110vh) scale(1.5);}
+  }
+</style>
+</head>
+<body>
+
+<h1>Para ti, Noemí ❤️</h1>
+
+<div class="mensajes">
+  <div class="mensaje">Desde que te conocí, supe que había algo muy especial en ti.</div>
+  <div class="mensaje">Aunque llevamos poco tiempo, tu sonrisa ilumina mis días de una forma única.</div>
+  <div class="mensaje">Eres increíble, y me encanta poder compartir momentos contigo por chat y espero pronto tambien en persona.</div>
+  <div class="mensaje">Espero que siempre recuerdes lo mucho que significas para mí. 💕</div>
+</div>
+
+<div class="galeria">
+  <!-- Cambia estas rutas por tus fotos -->
+  <img src="foto1.jpg" alt="">
+  <img src="foto2.jpg" alt="">
+  <img src="foto3.jpg" alt="">
+  <img src="foto4.jpg" alt="">
+  <img src="foto5.jpg" alt="">
+  <img src="foto6.jpg" alt="">
+</div>
+
+<div class="firma">Con mucho cariño, Jhael Jerson</div>
+
+<script>
+  // Animar mensajes uno por uno
+  const mensajes = document.querySelectorAll('.mensaje');
+  mensajes.forEach((msg, i) => {
+    setTimeout(() => {
+      msg.style.opacity = '1';
+      msg.style.transition = 'opacity 2s';
+    }, i * 2000);
+  });
+
+  // Mostrar galería después de mensajes
+  setTimeout(()=>{
+    document.querySelector('.galeria').style.opacity = '1';
+    document.querySelector('.galeria').style.transition = 'opacity 2s';
+  }, mensajes.length * 2000 + 500);
+
+  // Corazones flotando
+  function crearCorazon() {
+    const corazon = document.createElement('div');
+    corazon.classList.add('corazon');
+    corazon.style.left = Math.random()*100 + 'vw';
+    corazon.style.fontSize = Math.random()*20 + 10 + 'px';
+    corazon.textContent = '❤️';
+    corazon.style.animationDuration = (Math.random()*5 + 5) + 's';
+    document.body.appendChild(corazon);
+    setTimeout(()=>corazon.remove(), 10000);
+  }
+  setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
